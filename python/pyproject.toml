@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "youtubedownloader"
+version = "0.1.0"
+description = "Python rewrite scaffold for YoutubeDownloader"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "YoutubeDownloader contributors" }]
+dependencies = [
+  "yt-dlp>=2025.1.0",
+  "typer>=0.12.3",
+  "rich>=13.7.1",
+  "pydantic>=2.7.1",
+  "pydantic-settings>=2.2.1",
+  "PySide6>=6.7.0",
+  "imageio-ffmpeg>=0.5.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2.0",
+  "ruff>=0.6.0",
+  "mypy>=1.11.0",
+]
+
+[project.scripts]
+ytdl-py = "youtubedownloader.cli:app"
+ytdl-py-gui = "youtubedownloader.gui:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/youtubedownloader"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

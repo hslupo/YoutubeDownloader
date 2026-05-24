@@ -66,6 +66,11 @@ To learn more about the war and how you can help, [click here](https://tyrrrz.me
 - Automatically inject media tags
 - Log in with a YouTube account to access private content
 
+## Python rewrite (experimental)
+
+An initial Python project scaffold is available in [`python/`](python/).
+It provides a CLI-first foundation for incremental feature parity.
+
 ## Screenshots
 
 ![list](.assets/list.png)
